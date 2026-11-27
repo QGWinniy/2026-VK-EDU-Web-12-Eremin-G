@@ -10,7 +10,7 @@ services:
       - web
   web:
     build: .
-    command: python manage.py runserver 0.0.0.0:6767
+    command: ["sh", "-c", "python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:6767"]
     volumes:
       - .:/app
     env_file: .env.docker
